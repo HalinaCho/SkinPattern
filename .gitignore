@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.local
+
+.env
+.env.local
+.env.*.local
+
+.DS_Store
+Thumbs.db
+
+*.tsbuildinfo
+coverage/
+
+# 이 PC에만 해당하는 Claude Code 권한 설정
+.claude/settings.local.json

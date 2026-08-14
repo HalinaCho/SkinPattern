@@ -1,0 +1,61 @@
+/*
+ * 디자인 토큰 — docs/design.md §9의 값을 그대로 옮긴 것.
+ * 이 파일과 문서가 어긋나면 문서가 기준이다.
+ *
+ * 색은 세 가지 일만 한다 (design.md §2.1):
+ *   Blue → 피부 상태 데이터 오직
+ *   Sand → 주기 시기 구간 오직
+ *   Ink  → 그 외 인터페이스 전부
+ */
+
+:root {
+  /* Blue — 피부 상태 전용 */
+  --skin-good: #dce4f0;
+  --skin-normal: #8fa8ce;
+  --skin-bad: #2f4a7a;
+  --skin-none: #f0f1f3;
+  --skin-none-hatch: #dfe2e7;
+
+  /* Sand — 주기 시기 전용 */
+  --phase-bg: #f0e9de;
+  --phase-divider: #dcd2c3;
+  --phase-dashed: #bfb09b;
+  --phase-label: #6b6255;
+
+  /* Ink — 인터페이스 */
+  --ground: #f7f8fa;
+  --surface: #ffffff;
+  --line: #e3e6eb;
+  --divider: #edeff2;
+  --ink: #14181f;
+  --ink-2: #4a5361;
+  --ink-3: #697180;
+  --ink-press: #2a303a;
+  --ink-disabled: #c7ccd4;
+
+  /* 오류 — 빨강은 오류에만. 피부 데이터에는 절대 쓰지 않는다. */
+  --danger: #b4453c;
+  --danger-bg: #fbeeec;
+
+  /* 타이포 */
+  --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 간격 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* 모서리 — 그림자는 쓰지 않는다. 깊이는 헤어라인으로만 만든다. */
+  --radius-container: 12px;
+  --radius-control: 8px;
+
+  /* 레이아웃 */
+  --max-width: 480px;
+  --nav-height: 56px;
+}
