@@ -1,0 +1,163 @@
+.screen {
+  min-height: 100dvh;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-4) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.sub {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  /* iOS 가 포커스 시 화면을 확대하지 않도록 16px 아래로 내리지 않는다 */
+  font-size: 16px;
+}
+
+.control:focus {
+  border-color: var(--ink);
+}
+
+/* 숫자 입력은 스테퍼로. 폰에서 키패드를 띄우는 것보다 빠르다. */
+.stepper {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stepButton {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stepButton:disabled {
+  color: var(--ink-disabled);
+  cursor: not-allowed;
+}
+
+.stepValue {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: 18px;
+}
+
+.stepUnit {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.preview {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-container);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.previewLabel {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.previewValue {
+  font-size: 18px;
+}
+
+.previewNote {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.submit {
+  width: 100%;
+  min-height: 48px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  background: var(--ground);
+  border-color: var(--line);
+  color: var(--ink-disabled);
+  cursor: not-allowed;
+}
+
+.error {
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 14px;
+}
