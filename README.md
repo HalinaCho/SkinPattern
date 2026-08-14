@@ -71,6 +71,46 @@ npm run test       # 단위 테스트 1회
 npm run test:watch # 단위 테스트 watch
 ```
 
+## 배포 (Vercel)
+
+저장소를 Vercel에 연결하면 프리셋은 자동으로 잡힌다(Vite, `npm run build`, `dist`).
+손으로 해야 하는 건 둘이다.
+
+### 1. 환경 변수
+
+Vercel 프로젝트 **Settings → Environment Variables**에 `.env.local`과 같은 두 값을 넣는다.
+Production / Preview / Development 모두 체크한다.
+
+```
+VITE_SUPABASE_URL
+VITE_SUPABASE_ANON_KEY
+```
+
+빌드 시점에 번들로 들어가므로, 값을 바꾸면 재배포해야 반영된다.
+
+### 2. Supabase에 배포 주소 등록 — 이걸 빼면 로그인이 안 된다
+
+매직링크는 `window.location.origin`으로 돌아온다. Supabase가 그 주소를 모르면
+링크를 눌러도 로그인되지 않는다.
+
+Supabase 대시보드 **Authentication → URL Configuration**에서:
+
+- **Site URL** — 운영 주소 (`https://<프로젝트>.vercel.app`)
+- **Redirect URLs** — 아래 둘을 추가
+
+```
+https://<프로젝트>.vercel.app/**
+http://localhost:5173/**
+```
+
+Vercel의 프리뷰 배포는 매번 주소가 달라진다. 프리뷰에서도 로그인을 확인하려면
+`https://<프로젝트>-*.vercel.app/**` 형태를 함께 넣는다.
+
+### SPA 라우팅
+
+`vercel.json`의 rewrite가 모든 경로를 `index.html`로 보낸다. 이게 없으면
+`/timeline`을 주소창에 직접 치거나 새로고침할 때 404가 난다.
+
 ## 폴더 구조
 
 ```
