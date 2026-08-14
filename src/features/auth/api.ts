@@ -20,13 +20,28 @@ export async function sendMagicLink(email: string): Promise<SignInResult> {
 
   if (!error) return { ok: true };
 
+  // 화면 문구는 사용자를 위한 것이라 원인을 감춘다. 설정 단계에서는 그게
+  // 그대로 막힌 벽이 되므로 진짜 오류를 콘솔에 남긴다.
+  console.error("[auth] 매직링크 발송 실패", {
+    status: error.status,
+    code: error.code,
+    name: error.name,
+    message: error.message,
+  });
+
   if (error.status === 429) {
-    return { ok: false, message: "잠시 후에 다시 시도해주세요." };
+    return {
+      ok: false,
+      message: "메일을 너무 자주 보냈어요. 한 시간 뒤에 다시 시도해주세요.",
+    };
   }
-  if (error.message.toLowerCase().includes("signups not allowed")) {
+  if (error.code === "otp_disabled" || error.message.toLowerCase().includes("signups not allowed")) {
     return { ok: false, message: "아직 초대되지 않은 이메일이에요." };
   }
-  return { ok: false, message: "링크를 보내지 못했어요. 잠시 후 다시 시도해주세요." };
+  return {
+    ok: false,
+    message: `링크를 보내지 못했어요. (${error.message})`,
+  };
 }
 
 export async function signOut(): Promise<void> {
